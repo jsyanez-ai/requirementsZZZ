@@ -32,7 +32,9 @@ z ktorých vychádza (prípadne aj krížový odkaz medzi logikou a ovládaním)
 ├── scripts/
 │   ├── common.py          načítanie a kontrola schémy YAML
 │   ├── validate.py        kontrola integrity, Gap analýza, zlatenie
-│   └── export.py          generovanie .docx a .xlsx do output/
+│   ├── export.py          generovanie .docx a .xlsx do output/
+│   └── build_web.py       generovanie webového dashboardu docs/index.html
+├── docs/index.html        interaktívny prehľad požiadaviek (GitHub Pages)
 ├── .github/workflows/check_requirements.yml   CI pipeline
 ├── requirements.txt
 └── output/                vygenerované výstupy (nie sú vo verzionovaní)
@@ -66,6 +68,8 @@ pip install -r requirements.txt
 python scripts/validate.py          # kontrola integrity
 python scripts/validate.py --strict # zlyhá aj pri gapoch a zlatení
 python scripts/export.py            # vygeneruje výstupy do output/
+python scripts/build_web.py         # vygeneruje docs/index.html
+xdg-open docs/index.html            # otvorí dashboard v prehliadači
 ```
 
 (Na Debian/Ubuntu môže byť potrebné `sudo apt install python3-venv`.)
@@ -93,6 +97,20 @@ Návratový kód: `0` = OK, `1` = chyba.
   - `Backward_Logika` – `SPEC-LOG` → predpisy.
   - `Backward_Ovladanie` – `SPEC-OVL` → predpisy.
 
+### Webový dashboard (`docs/index.html`)
+
+Jeden samostatný HTML súbor (CSS, JavaScript aj dáta sú vložené, bez externých závislostí):
+
+- štatistika: počet predpisov, špecifikácií logiky a ovládania a nepokrytých predpisov
+  (kliknutím na dlaždicu sa nastaví filter),
+- živé vyhľadávanie podľa ID, názvu alebo textu (nezáleží na diakritike, skratka `/`, `Esc` vymaže),
+- filtre Všetky / Predpisy / Logika / Ovládanie / Nepokryté,
+- klikateľné väzby: predpis → pokrývajúce špecifikácie a špecifikácia → predpisy aj krížové odkazy.
+  Na konkrétnu požiadavku sa dá odkázať priamo, napr. `index.html#SPEC-LOG-004`.
+
+Aktuálna verzia sa po každom pushi na `main` automaticky nasadí na GitHub Pages:
+**https://jsyanez-ai.github.io/requirementsZZZ/**
+
 ## Pracovný postup
 
 1. Pridajte / upravte YAML súbor v príslušnom priečinku (nová požiadavka = nový súbor).
@@ -105,6 +123,10 @@ Návratový kód: `0` = OK, `1` = chyba.
 
 Workflow `.github/workflows/check_requirements.yml` sa spúšťa pri každom `push` a `pull_request`
 (a ručne cez *workflow_dispatch*). Pri duplicitnom ID alebo neplatnom odkaze `validate.py`
-skončí kódom 1 a build zlyhá; inak sa spustí `export.py` a všetky 3 súbory sa uložia ako artifact.
+skončí kódom 1 a build zlyhá; inak sa spustí `export.py` a `build_web.py`, výstupy sa uložia ako artifact
+a pri pushi na `main` sa dashboard nasadí na GitHub Pages (job `deploy`, akcia `actions/deploy-pages`).
+Pull Requesty a iné vetvy sa iba kontrolujú, nenasadzujú.
+
+Jednorazové nastavenie: *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
 Odporúčanie: v nastaveniach repozitára zapnite *branch protection* s povinným úspešným behom tohto
 workflowu pred zlúčením PR.
