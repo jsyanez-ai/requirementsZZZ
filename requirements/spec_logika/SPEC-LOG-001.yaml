@@ -1,0 +1,12 @@
+id: SPEC-LOG-001
+nazov: Overenie voľnosti úsekov pred rozsvietením povoľujúcej návesti
+kapitola: Vlakové cesty
+text: >-
+  Logika stavadla pred vydaním povelu na povoľujúci návestný znak overí
+  stav „voľný“ všetkých úsekov počítačov náprav a koľajových obvodov vlakovej
+  cesty a prechodového úseku. Stav „porucha“ alebo „neznámy“ sa vyhodnocuje
+  ako „obsadený“ (bezpečný stav).
+zdroj: "STN EN 50126; TNŽ 34 2620"
+status: schvalene
+links:
+  - REQ-INF-001

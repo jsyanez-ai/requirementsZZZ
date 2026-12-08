@@ -1,0 +1,10 @@
+id: REQ-INF-002
+nazov: Závislosť návestidla od polohy a záveru výhybiek
+text: >-
+  Hlavné návestidlo smie zobraziť návestný znak dovoľujúci jazdu iba pri
+  správnej a kontrolovanej koncovej polohe všetkých výhybiek vo vlakovej
+  ceste a v odvratoch a po ich uzavretí. Pri strate niektorej z týchto
+  podmienok musí návestidlo samočinne prejsť na návesť „Stoj“.
+zdroj: "Predpis ŽSR Z2, čl. 418; STN EN 50129"
+status: schvalene
+links: []

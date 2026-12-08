@@ -1,0 +1,12 @@
+id: SPEC-LOG-002
+nazov: Kontrola koncovej polohy a záveru výhybiek
+kapitola: Vlakové cesty
+text: >-
+  Vlaková cesta prejde do stavu „postavená“ až po prijatí kontroly koncovej
+  polohy každej výhybky vo vlakovej ceste a v odvratoch a po nastavení
+  logického záveru týchto výhybiek. Uzavretú výhybku nie je možné prestaviť
+  žiadnym povelom okrem núdzového rušenia záveru.
+zdroj: "Predpis ŽSR Z2, čl. 418; STN EN 50129"
+status: schvalene
+links:
+  - REQ-INF-002

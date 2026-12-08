@@ -1,0 +1,9 @@
+id: REQ-INF-001
+nazov: Kontrola voľnosti vlakovej cesty
+text: >-
+  Návestidlo smie dovoliť jazdu vlaku až vtedy, keď zabezpečovacie zariadenie
+  overilo voľnosť všetkých koľajových úsekov vlakovej cesty vrátane
+  prechodového úseku (posunu) za cieľovým návestidlom.
+zdroj: "Predpis ŽSR Z2, čl. 412 – Podmienky pre postavenie vlakovej cesty"
+status: schvalene
+links: []

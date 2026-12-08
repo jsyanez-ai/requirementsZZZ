@@ -1,0 +1,12 @@
+id: SPEC-OVL-001
+nazov: Zobrazenie obsadenosti koľajových úsekov
+kapitola: Zobrazovanie stavov
+text: >-
+  Pracovisko výpravcu zobrazuje každý koľajový úsek farebne: voľný – sivá,
+  obsadený – červená, porucha – blikajúca červená, úsek vo vlakovej ceste –
+  zelená. Zmena stavu sa zobrazí najneskôr do 1 s od zmeny v logike stavadla.
+zdroj: "TNŽ 34 2620; STN EN 50126"
+status: schvalene
+links:
+  - REQ-INF-001
+  - SPEC-LOG-001

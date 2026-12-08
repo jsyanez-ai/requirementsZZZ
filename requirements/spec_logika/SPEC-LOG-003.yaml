@@ -1,0 +1,13 @@
+id: SPEC-LOG-003
+nazov: Samočinné zrušenie povoľujúcej návesti
+kapitola: Návestidlá
+text: >-
+  Pri strate kontroly polohy výhybky, strate záveru alebo obsadení úseku
+  vlakovej cesty logika stavadla do 0,5 s vydá povel na návesť „Stoj“.
+  Opätovné rozsvietenie povoľujúcej návesti je možné iba novým povelom
+  obsluhy po obnovení všetkých podmienok.
+zdroj: "Predpis ŽSR Z2, čl. 418"
+status: navrhnute
+links:
+  - REQ-INF-002
+  - REQ-INF-001

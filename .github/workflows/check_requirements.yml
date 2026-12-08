@@ -1,0 +1,41 @@
+name: Kontrola požiadaviek
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Nastavenie Pythonu
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Inštalácia závislostí
+        run: pip install -r requirements.txt
+
+      # Zlyhá (exit 1) pri duplicitnom ID, neplatnom odkaze alebo chybe schémy.
+      # Pre zlyhanie aj pri gapoch/zlatení pridajte prepínač --strict.
+      - name: Validácia (validate.py)
+        run: python scripts/validate.py
+
+      - name: Export dokumentov (export.py)
+        run: python scripts/export.py
+
+      - name: Uloženie výstupov ako Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: requirements-dokumentacia
+          path: |
+            output/Funkcna_specifikacia_LOGIKA.docx
+            output/Funkcna_specifikacia_OVLADANIE.docx
+            output/Matica_trasovatelnosti.xlsx
+          if-no-files-found: error
+          retention-days: 30

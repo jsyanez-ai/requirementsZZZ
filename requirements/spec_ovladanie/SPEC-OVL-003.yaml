@@ -1,0 +1,13 @@
+id: SPEC-OVL-003
+nazov: Zadanie povelu na postavenie vlakovej cesty
+kapitola: Povely obsluhy
+text: >-
+  Výpravca zadáva vlakovú cestu výberom začiatočného a cieľového návestidla
+  (myšou alebo klávesnicou). Pred odoslaním povelu do logiky stavadla
+  pracovisko zobrazí navrhovanú trasu a vyžiada potvrdenie. Odmietnutie
+  povelu logikou sa zobrazí s uvedením dôvodu.
+zdroj: "TNŽ 34 2620"
+status: navrhnute
+links:
+  - REQ-INF-002
+  - SPEC-LOG-002

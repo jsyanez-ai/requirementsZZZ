@@ -1,0 +1,9 @@
+id: REQ-INF-003
+nazov: Záznam činnosti zabezpečovacieho zariadenia
+text: >-
+  Zabezpečovacie zariadenie musí nepretržite zaznamenávať všetky povely
+  obsluhy, zmeny stavov prvkov a poruchové hlásenia s časovou značkou.
+  Záznamy sa uchovávajú najmenej 30 dní a sú chránené proti zmene.
+zdroj: "Predpis ŽSR Z1, čl. 95 – Registrácia úkonov obsluhy"
+status: navrhnute
+links: []

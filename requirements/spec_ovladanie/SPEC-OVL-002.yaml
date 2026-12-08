@@ -1,0 +1,12 @@
+id: SPEC-OVL-002
+nazov: Zobrazenie návestných znakov a polohy výhybiek
+kapitola: Zobrazovanie stavov
+text: >-
+  Pracovisko zobrazuje aktuálny návestný znak každého hlavného návestidla
+  a koncovú polohu každej výhybky. Výhybka bez kontroly koncovej polohy sa
+  zobrazí blikajúcim symbolom a vyvolá akustickú výstrahu.
+zdroj: "Predpis ŽSR Z2, čl. 418"
+status: schvalene
+links:
+  - REQ-INF-002
+  - SPEC-LOG-003
