@@ -1,0 +1,15 @@
+id: SPEC-LOG-004
+nazov: Záznam povelov, stavov prvkov a porúch
+kapitola: Diagnostika a záznam činnosti
+text: >-
+  Logika stavadla zaznamenáva každý prijatý povel obsluhy (vrátane jeho
+  prijatia alebo odmietnutia s dôvodom), každú zmenu stavu prvku (úsek,
+  výhybka, návestidlo, záver vlakovej cesty) a každé poruchové hlásenie.
+  Každý záznam obsahuje časovú značku s rozlíšením 100 ms synchronizovanú
+  so zdrojom presného času. Záznamy sa ukladajú do nemenného (append-only)
+  úložiska s kontrolným súčtom, uchovávajú sa najmenej 30 dní a výpadok
+  záznamu sa signalizuje ako porucha.
+zdroj: "Predpis ŽSR Z1, čl. 95; STN EN 50129"
+status: navrhnute
+links:
+  - REQ-INF-003
