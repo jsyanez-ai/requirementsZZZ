@@ -114,13 +114,48 @@ Jeden samostatný HTML súbor (CSS, JavaScript aj dáta sú vložené, bez exter
 Aktuálna verzia sa po každom pushi na `main` automaticky nasadí na GitHub Pages:
 **https://jsyanez-ai.github.io/requirementsZZZ/**
 
+## Ako si zobraziť výsledné dokumenty
+
+Word a Excel sa na GitHube nedajú prezerať priamo, treba ich stiahnuť. V prehliadači sa dá
+hneď pozrieť dashboard.
+
+### Word a Excel z GitHubu
+
+1. Prihláste sa na GitHub (bez prihlásenia sa súbory stiahnuť nedajú).
+2. V repozitári otvorte záložku [**Actions**](https://github.com/jsyanez-ai/requirementsZZZ/actions)
+   a kliknite na najnovší beh vetvy `main` so zelenou fajkou.
+3. Na stránke behu zíďte dole do časti **Artifacts**.
+4. Kliknite na **`requirements-dokumentacia`** – stiahne sa ZIP súbor.
+5. Rozbaľte ho. Obsahuje:
+   - `Funkcna_specifikacia_LOGIKA.docx` – špecifikácia logiky stavadla,
+   - `Funkcna_specifikacia_OVLADANIE.docx` – špecifikácia ovládacieho systému,
+   - `Matica_trasovatelnosti.xlsx` – prehľad, ktorá špecifikácia pokrýva ktorý predpis,
+   - `index.html` – dashboard.
+
+Artifact `github-pages` slúži len na nasadenie webu.
+
+Dokumenty sa vytvoria nanovo pri každej zmene, ktorá prejde kontrolou, a GitHub ich uchováva 30 dní.
+Potom stačí v **Actions → Kontrola požiadaviek** spustiť kontrolu znova tlačidlom **Run workflow**.
+
+### Dashboard v prehliadači
+
+Otvorte **https://jsyanez-ai.github.io/requirementsZZZ/** – netreba sa prihlasovať ani nič sťahovať.
+
+### Priamo na počítači
+
+Po inštalácii podľa postupu vyššie spustite v priečinku projektu:
+
+```bash
+.venv/bin/python scripts/export.py
+xdg-open output
+```
+
 ## Pracovný postup
 
 1. Pridajte / upravte YAML súbor v príslušnom priečinku (nová požiadavka = nový súbor).
 2. Lokálne spustite `validate.py` a `export.py`.
 3. Commit + push / Pull Request → GitHub Actions spustí kontrolu.
-4. Hotové dokumenty stiahnete v záložke **Actions → beh workflow → Artifacts →
-   `requirements-dokumentacia`**.
+4. Stiahnite si hotové dokumenty – pozri [Ako si zobraziť výsledné dokumenty](#ako-si-zobraziť-výsledné-dokumenty).
 
 ## GitHub Actions
 
