@@ -31,9 +31,10 @@ z ktorých vychádza (prípadne aj krížový odkaz medzi logikou a ovládaním)
 │   └── spec_ovladanie/    SPEC-OVL-001.yaml …  ovládací systém / pracovisko výpravcu (Úroveň 2)
 ├── scripts/
 │   ├── common.py          načítanie a kontrola schémy YAML
-│   ├── validate.py        kontrola integrity, Gap analýza, zlatenie
+│   ├── validate.py        kontrola integrity, Gap analýza, zlatenie, stavy
 │   ├── export.py          generovanie .docx a .xlsx do output/
 │   └── build_web.py       generovanie webového dashboardu docs/index.html
+├── tests/test_validate.py  automatické testy validátora
 ├── docs/index.html        interaktívny prehľad požiadaviek (GitHub Pages)
 ├── .github/workflows/check_requirements.yml   CI pipeline
 ├── requirements.txt
@@ -66,7 +67,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 
 python scripts/validate.py          # kontrola integrity
-python scripts/validate.py --strict # zlyhá aj pri gapoch a zlatení
+python scripts/validate.py --strict # zlyhá aj pri upozorneniach (gapy, zlatenie, stavy)
+python -m unittest discover -s tests  # testy validátora
 python scripts/export.py            # vygeneruje výstupy do output/
 python scripts/build_web.py         # vygeneruje docs/index.html
 xdg-open docs/index.html            # otvorí dashboard v prehliadači
@@ -83,6 +85,7 @@ xdg-open docs/index.html            # otvorí dashboard v prehliadači
 | b) Odkaz v `links` na neexistujúce ID / sám na seba | CHYBA | áno |
 | c) Gap analýza – `REQ-INF` nepokrytý v `SPEC-LOG` ani `SPEC-OVL` | GAP | len s `--strict` |
 | c) Zlatenie – špecifikácia bez odkazu na žiadny `REQ-INF` | ZLATENIE | len s `--strict` |
+| d) Konzistencia stavov – `schvalene` odkazuje na `navrhnute` | STAV | len s `--strict` |
 
 Návratový kód: `0` = OK, `1` = chyba.
 
@@ -122,7 +125,7 @@ Aktuálna verzia sa po každom pushi na `main` automaticky nasadí na GitHub Pag
 ## GitHub Actions
 
 Workflow `.github/workflows/check_requirements.yml` sa spúšťa pri každom `push` a `pull_request`
-(a ručne cez *workflow_dispatch*). Pri duplicitnom ID alebo neplatnom odkaze `validate.py`
+(a ručne cez *workflow_dispatch*). Najprv prebehnú testy validátora. Pri duplicitnom ID alebo neplatnom odkaze `validate.py`
 skončí kódom 1 a build zlyhá; inak sa spustí `export.py` a `build_web.py`, výstupy sa uložia ako artifact
 a pri pushi na `main` sa dashboard nasadí na GitHub Pages (job `deploy`, akcia `actions/deploy-pages`).
 Pull Requesty a iné vetvy sa iba kontrolujú, nenasadzujú.

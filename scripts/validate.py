@@ -8,6 +8,7 @@ Chyby (návratový kód 1 – build zlyhá):
 Upozornenia (build nezlyhá, ak nie je zadané --strict):
   * Gap analýza: predpisy REQ-INF bez pokrytia v SPEC-LOG ani SPEC-OVL
   * Zlatenie: špecifikácie bez odkazu na žiadny predpis REQ-INF
+  * Konzistencia stavov: schválená požiadavka odkazuje na neschválenú
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ def section(title: str) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--strict", action="store_true", help="aj gapy a zlatenie spôsobia zlyhanie")
+    ap.add_argument("--strict", action="store_true", help="zlyhanie spôsobia aj upozornenia (gapy, zlatenie, stavy)")
     args = ap.parse_args()
 
     reqs, schema_errors = load_all()
@@ -96,6 +97,22 @@ def main() -> int:
             print(f"{YELLOW}ZLATENIE{RESET} {s.id} – {s.nazov} (bez odkazu na REQ-INF)")
     if not orphans:
         print(f"{GREEN}OK{RESET} Každá špecifikácia je odvodená z predpisu.")
+
+    # d) Konzistencia stavov
+    section("d) Konzistencia stavov")
+    status_by_id = {r.id: r.status for r in reqs}
+    inconsistent = 0
+    for r in reqs:
+        if r.status != "schvalene":
+            continue
+        for l in r.links:
+            # neexistujúce ciele už hlási kontrola b)
+            if l in status_by_id and status_by_id[l] != "schvalene":
+                inconsistent += 1
+                warnings.append(f"{r.id} je schvalene, ale odkazuje na {l} ({status_by_id[l]})")
+                print(f"{YELLOW}STAV{RESET} {r.id} (schvalene) -> {l} ({status_by_id[l]})")
+    if not inconsistent:
+        print(f"{GREEN}OK{RESET} Schválené požiadavky odkazujú len na schválené.")
 
     # Pokrytie
     total = len(by_prefix(reqs, "REQ-INF"))

@@ -32,8 +32,11 @@ jobs:
       - name: Inštalácia závislostí
         run: pip install -r requirements.txt
 
+      - name: Testy validátora
+        run: python -m unittest discover -s tests -v
+
       # Zlyhá (exit 1) pri duplicitnom ID, neplatnom odkaze alebo chybe schémy.
-      # Pre zlyhanie aj pri gapoch/zlatení pridajte prepínač --strict.
+      # Pre zlyhanie aj pri upozorneniach (gapy, zlatenie, stavy) pridajte prepínač --strict.
       - name: Validácia (validate.py)
         run: python scripts/validate.py
 
