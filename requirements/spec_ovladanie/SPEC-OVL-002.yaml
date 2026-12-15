@@ -6,7 +6,7 @@ text: >-
   a koncovú polohu každej výhybky. Výhybka bez kontroly koncovej polohy sa
   zobrazí blikajúcim symbolom a vyvolá akustickú výstrahu.
 zdroj: "Predpis ŽSR Z2, čl. 418"
-status: schvalene
+status: navrhnute
 links:
   - REQ-INF-002
   - SPEC-LOG-003
